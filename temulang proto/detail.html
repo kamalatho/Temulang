@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Laporan – Temulang</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="detail.css">
+</head>
+<body class="detail-page">
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="beranda.html" class="logo">
+        <img class="logo__img" src="logo.png" alt="Logo Temulang">
+        <span class="logo__text">Temulang</span>
+      </a>
+      <a href="profile.html" class="user-chip" id="userChip">
+        <span class="avatar" id="uAvatar">AM</span>
+        <div>
+          <div class="user-chip__name" id="uNama">Alvira Melodia</div>
+          <div class="user-chip__sub" id="uSub">Mahasiswa · 2508163</div>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="detail-wrap" id="detailRoot" hidden>
+
+    <!-- Breadcrumb + tombol kembali -->
+    <div class="crumb-row">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="beranda.html">Beranda</a> / <a href="beranda.html">Cari Barang</a> / <span>Detail Laporan</span> / <b id="crumbNama"></b>
+      </nav>
+      <a class="btn-back" href="beranda.html">← Kembali ke Daftar Laporan</a>
+    </div>
+
+    <div class="detail">
+
+      <!-- KIRI: galeri foto + catatan -->
+      <div class="left">
+        <div class="photo" id="photo"></div>
+        <div class="note">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <p id="noteText"></p>
+        </div>
+      </div>
+
+      <!-- KANAN: detail laporan -->
+      <section class="panel">
+        <div class="tags">
+          <span class="tag tag--type" id="tagJenis"></span>
+          <span class="tag tag--status" id="tagStatus"></span>
+        </div>
+        <h1 id="nama"></h1>
+
+        <div class="facts">
+          <div class="fact"><small>Kategori</small><b id="fKategori"></b></div>
+          <div class="fact"><small id="lblLokasi">Lokasi Temuan</small><b id="fLokasi"></b></div>
+          <div class="fact"><small>Tanggal Lapor</small><b id="fTanggal"></b></div>
+          <div class="fact fact--warn"><small>Tanggal Kadaluarsa</small><b id="fKadaluarsa"></b></div>
+        </div>
+
+        <h2 class="sec-title">Deskripsi Barang</h2>
+        <p class="desc" id="fDeskripsi"></p>
+
+        <h2 class="sec-title">Informasi Pelapor</h2>
+        <div class="reporter">
+          <span class="avatar" id="rAvatar"></span>
+          <div>
+            <div class="user-chip__name" id="rNama"></div>
+            <div class="user-chip__sub" id="rSub"></div>
+          </div>
+        </div>
+
+        <button class="btn-confirm" id="btnKonfirmasi">Konfirmasi</button>
+      </section>
+    </div>
+  </main>
+
+  <p class="empty not-found" id="notFound" hidden>Laporan tidak ditemukan. <a href="beranda.html">Kembali ke beranda</a></p>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="laporan.js"></script>
+  <script src="auth.js"></script>
+  <script src="detail.js"></script>
+</body>
+</html>

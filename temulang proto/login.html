@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk - Sistem Barang Hilang Kampus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="login.css" />
+</head>
+
+<body>
+    <main class="page">
+        <!-- Panel kiri: form login -->
+        <section class="login-panel">
+            <div class="login-box">
+                <h1>Masuk</h1>
+                <p class="subtitle">Masuk untuk membuat laporan kehilangan atau penemuan barang.</p>
+
+                <form id="loginForm" novalidate>
+                    <div class="field">
+                        <label for="nim">NIM / Email kampus</label>
+                        <div class="input-wrap">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
+                            </svg>
+                            <input type="text" id="nim" name="nim" placeholder="Masukkan NIM atau email"
+                                autocomplete="username" />
+                        </div>
+                        <small class="error" id="nimError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Kata sandi</label>
+                        <div class="input-wrap">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                                <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+                            </svg>
+                            <input type="password" id="password" name="password" placeholder="Masukkan kata sandi"
+                                autocomplete="current-password" />
+                            <button type="button" class="toggle-pass" id="togglePass"
+                                aria-label="Tampilkan kata sandi">TAMPILKAN</button>
+                        </div>
+                        <small class="error" id="passError"></small>
+                    </div>
+
+                    <div class="row">
+                        <label class="remember">
+                            <input type="checkbox" id="remember" />
+                            <span>Ingat saya</span>
+                        </label>
+                        <a href="#" class="link">Lupa kata sandi?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Masuk</button>
+
+                    <p class="register">Belum punya akun? <a href="regis.html" class="link">Daftar</a></p>
+                </form>
+            </div>
+            <span class="deco-peach" aria-hidden="true"></span>
+        </section>
+
+        <!-- Panel kanan: sambutan -->
+        <section class="hero-panel">
+            <div class="hero-text">
+                <h2>SELAMAT<br />DATANG</h2>
+                <h3>SISTEM BARANG HILANG KAMPUS</h3>
+                <p>Laporkan barang yang hilang atau temukan pemiliknya. Satu tempat untuk seluruh mahasiswa di
+                    lingkungan kampus.</p>
+            </div>
+            <span class="circle circle-big" aria-hidden="true"></span>
+            <span class="circle circle-small" aria-hidden="true"></span>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="auth.js"></script>
+    <script src="login.js"></script>
+</body>
+
+</html>

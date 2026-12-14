@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temulang – Platform Pencarian Barang Hilang</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="logo">
+        <img class="logo__img" src="logo.png" alt="Logo Temulang">
+        <span class="logo__text">Temulang</span>
+      </a>
+      <div class="navbar__actions">
+        <!-- Tampilan BELUM login -->
+        <a href="login.html" class="btn-login" id="btnLogin">Masuk</a>
+
+        <!-- Tampilan SUDAH login -->
+        <div class="navbar__user" id="userMenu" hidden>
+          <button class="icon-btn" aria-label="Notifikasi">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          </button>
+          <button class="icon-btn" aria-label="Akun">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== HERO + MENU PENCARI ===== -->
+    <section class="hero">
+      <div class="hero__content">
+        <div class="hero__text">
+          <h1>Barangmu hilang?<br>Kami bantu temukan</h1>
+          <p>Cari barang yang hilang atau temukan pemilik barang yang kamu temukan, semua di satu tempat.</p>
+        </div>
+
+        <div class="hero__art" aria-hidden="true">
+          <div class="float-card float-card--1"><span>👛</span><div><b>Dompet cokelat</b><small>Ditemukan · Perpustakaan</small></div></div>
+          <div class="float-card float-card--2"><span>🔑</span><div><b>Kunci motor</b><small>Dicari · Kampus Barat</small></div></div>
+          <div class="float-card float-card--3"><span>📱</span><div><b>iPhone biru</b><small>Ditemukan · Stasiun</small></div></div>
+        </div>
+      </div>
+
+      <form class="search" id="searchForm">
+        <input type="search" id="searchInput" placeholder="Cari dompet, HP, kunci, tas…" aria-label="Cari barang">
+        <button type="submit">Cari</button>
+      </form>
+    </section>
+
+    <!-- ===== KATEGORI BAR: PENEMU & PENCARI ===== -->
+    <div class="tabs">
+      <div class="tabs__box" role="tablist">
+        <button class="tab is-active" data-tab="found" role="tab">Penemu</button>
+        <button class="tab" data-tab="lost" role="tab">Pencari</button>
+      </div>
+    </div>
+
+    <!-- ===== JUDUL + FILTER ===== -->
+    <div class="section-head">
+      <h2 id="sectionTitle">Barang yang ditemukan</h2>
+      <div class="chips" id="chips">
+        <button class="chip is-active" data-cat="Semua">Semua</button>
+        <button class="chip" data-cat="Dompet">Dompet</button>
+        <button class="chip" data-cat="Elektronik">Elektronik</button>
+        <button class="chip" data-cat="Kunci">Kunci</button>
+        <button class="chip" data-cat="Tas">Tas</button>
+        <button class="chip" data-cat="Dokumen">Dokumen</button>
+      </div>
+    </div>
+
+    <!-- ===== GRID KARTU BARANG ===== -->
+    <section class="grid" id="itemGrid"></section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">© 2026 Temulang · Platform pencarian barang hilang</div>
+  </footer>
+
+  <!-- ===== TOMBOL MEMBUAT LAPORAN (pojok kanan bawah) ===== -->
+  <button class="fab" id="fabReport">Membuat Laporan</button>
+
+  <!-- Pesan singkat (muncul saat user belum login) -->
+  <div class="toast" id="toast" role="alert"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="laporan.js"></script>
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

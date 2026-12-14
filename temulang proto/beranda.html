@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temulang – Platform Pencarian Barang Hilang</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="stylelp.css">
+  <link rel="stylesheet" href="formlaporan.css">
+  <link rel="stylesheet" href="notif.css">
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="beranda.html" class="logo">
+        <img class="logo__img" src="logo.png" alt="Logo Temulang">
+        <span class="logo__text">Temulang</span>
+      </a>
+      <div class="navbar__actions">
+        <!-- Chat: tombol + panel (aktif setelah pengajuan diterima pelapor) -->
+        <div class="ch-wrap" id="chWrap">
+          <button class="icon-btn" id="chBtn" type="button" aria-label="Chat" aria-haspopup="true" aria-expanded="false" aria-controls="chPanel">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span class="ch-badge" id="chBadge" hidden>0</span>
+          </button>
+
+          <div class="ch-panel" id="chPanel" role="region" aria-label="Chat">
+            <div class="ch-view" id="chListView">
+              <div class="ch-head"><h3>Chat</h3></div>
+              <p class="ch-note" id="chListNote" hidden></p>
+              <ul class="ch-list" id="chList"></ul>
+            </div>
+            <div class="ch-view" id="chRoomView" hidden>
+              <div class="ch-head">
+                <button type="button" class="ch-back" id="chBack" aria-label="Kembali ke daftar chat">&larr;</button>
+                <div>
+                  <h3 id="chRoomTitle"></h3>
+                  <div class="ch-sub" id="chRoomSub"></div>
+                </div>
+              </div>
+              <div class="ch-msgs" id="chMsgs"></div>
+              <p class="ch-note" id="chNote" hidden></p>
+              <form class="ch-form" id="chForm" autocomplete="off">
+                <input id="chInput" type="text" maxlength="1000" placeholder="Tulis pesan…" aria-label="Tulis pesan">
+                <button type="submit" class="ch-send" id="chSend">Kirim</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <!-- Notifikasi: tombol lonceng + dropdown -->
+        <div class="nt-wrap" id="ntWrap">
+          <button class="icon-btn" id="ntBell" type="button" aria-label="Notifikasi" aria-haspopup="true" aria-expanded="false" aria-controls="ntPanel">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="nt-bell-badge" id="ntBadge" hidden>0</span>
+          </button>
+
+          <div class="nt-panel" id="ntPanel" role="region" aria-label="Daftar notifikasi">
+            <div class="nt-head">
+              <h3>Notifikasi</h3>
+              <button type="button" class="nt-markall" id="ntMarkAll">Tandai semua dibaca</button>
+            </div>
+            <div class="nt-tabs">
+              <span class="nt-tab">Masuk <span class="nt-count" id="ntCount">0</span></span>
+              <button type="button" class="nt-gear" id="ntGear" title="Hapus semua notifikasi" aria-label="Bersihkan semua notifikasi">Bersihkan semua</button>
+            </div>
+            <ul class="nt-list" id="ntList"></ul>
+          </div>
+        </div>
+        <a href="profile.html" class="icon-btn" aria-label="Akun">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== HERO + MENU PENCARI ===== -->
+    <section class="hero">
+      <div class="hero__content">
+        <div class="hero__text">
+          <h1>Barangmu hilang?<br>Kami bantu temukan</h1>
+          <p>Cari barang yang hilang atau temukan pemilik barang yang kamu temukan, semua di satu tempat.</p>
+        </div>
+
+        <div class="hero__art" aria-hidden="true">
+          <div class="float-card float-card--1"><span>👛</span><div><b>Dompet cokelat</b><small>Ditemukan · Perpustakaan</small></div></div>
+          <div class="float-card float-card--2"><span>🔑</span><div><b>Kunci motor</b><small>Dicari · Kampus Barat</small></div></div>
+          <div class="float-card float-card--3"><span>📱</span><div><b>iPhone biru</b><small>Ditemukan · Stasiun</small></div></div>
+        </div>
+      </div>
+
+      <form class="search" id="searchForm">
+        <input type="search" id="searchInput" placeholder="Cari dompet, HP, kunci, tas…" aria-label="Cari barang">
+        <button type="submit">Cari</button>
+      </form>
+    </section>
+
+    <!-- ===== KATEGORI BAR: PENEMU & PENCARI ===== -->
+    <div class="tabs">
+      <div class="tabs__box" role="tablist">
+        <button class="tab is-active" data-tab="found" role="tab">Penemu</button>
+        <button class="tab" data-tab="lost" role="tab">Pencari</button>
+      </div>
+    </div>
+
+    <!-- ===== JUDUL + FILTER ===== -->
+    <div class="section-head">
+      <h2 id="sectionTitle">Barang yang ditemukan</h2>
+      <div class="chips" id="chips">
+        <button class="chip is-active" data-cat="Semua">Semua</button>
+        <button class="chip" data-cat="Dompet">Dompet</button>
+        <button class="chip" data-cat="Elektronik">Elektronik</button>
+        <button class="chip" data-cat="Kunci">Kunci</button>
+        <button class="chip" data-cat="Tas">Tas</button>
+        <button class="chip" data-cat="Dokumen">Dokumen</button>
+      </div>
+    </div>
+
+    <!-- ===== GRID KARTU BARANG ===== -->
+    <section class="grid" id="itemGrid"></section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">© 2026 Temulang · Platform pencarian barang hilang</div>
+  </footer>
+
+  <!-- ===== TOMBOL MEMBUAT LAPORAN (pojok kanan bawah) ===== -->
+  <button class="fab" id="fabReport">Membuat Laporan</button>
+
+  <!-- ===== MODAL FORM LAPORAN ===== -->
+  <div class="ml-backdrop" id="mlBackdrop" role="dialog" aria-modal="true" aria-labelledby="mlTitle">
+    <div class="ml-card">
+      <div class="ml-header">
+        <div class="ml-title-wrap">
+          <span class="ml-accent-bar" aria-hidden="true"></span>
+          <div>
+            <div class="ml-title-row">
+              <h2 id="mlTitle">Laporkan Barang Ditemukan</h2>
+              <span class="ml-badge ml-badge--found" id="mlBadge">Ditemukan</span>
+            </div>
+            <p class="ml-subtitle" id="mlSubtitle">Bantu barang kembali ke pemiliknya dengan data yang jelas.</p>
+          </div>
+        </div>
+        <button type="button" class="ml-close" id="mlClose" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="ml-body">
+        <div class="ml-quota" id="mlQuota">Kuota laporan hari ini: Tersisa 2 dari 2 laporan</div>
+
+        <form id="mlForm" novalidate>
+          <div class="ml-grid">
+            <!-- Kolom Kiri -->
+            <div class="ml-col">
+              <div class="ml-group">
+                <label for="mlName">Nama Barang <span class="ml-req">*</span></label>
+                <input type="text" id="mlName" class="ml-input" placeholder="Contoh: Kunci motor Honda">
+                <small class="ml-error">Nama barang wajib diisi.</small>
+              </div>
+
+              <div class="ml-group" id="mlCatGroup">
+                <label>Kategori Barang <span class="ml-req">*</span></label>
+                <div class="ml-pills">
+                  <button type="button" class="ml-pill" data-value="Dompet">Dompet</button>
+                  <button type="button" class="ml-pill" data-value="Elektronik">Elektronik</button>
+                  <button type="button" class="ml-pill" data-value="Kunci">Kunci</button>
+                  <button type="button" class="ml-pill" data-value="Tas">Tas</button>
+                  <button type="button" class="ml-pill" data-value="Dokumen">Dokumen</button>
+                  <button type="button" class="ml-pill" data-value="Lainnya">Lainnya</button>
+                </div>
+                <small class="ml-error">Pilih salah satu kategori barang.</small>
+              </div>
+
+                <div class="ml-group">
+                  <label for="mlPlace" id="mlPlaceLabel">Lokasi Ditemukan <span class="ml-req">*</span></label>
+                  <select id="mlPlace" class="ml-input">
+                    <option value="">Pilih area kampus</option>
+                    <option value="FPMIPA">FPMIPA</option>
+                    <option value="FPTK">FPTK</option>
+                    <option value="FPIPS">FPIPS</option>
+                    <option value="FPBS">FPBS</option>
+                    <option value="FIP">FIP</option>
+                    <option value="FPEB">FPEB</option>
+                    <option value="FPOK">FPOK</option>
+                    <option value="FPSD">FPSD</option>
+                    <option value="Perpustakaan">Perpustakaan</option>
+                    <option value="Gedung Isola">Gedung Isola</option>
+                    <option value="Masjid Al-Furqan">Masjid Al-Furqan</option>
+                    <option value="Area Parkir / Kantin">Area Parkir / Kantin</option>
+                  </select>
+                  <small class="ml-error">Pilih lokasi area kampus.</small>
+                </div>
+
+              <div class="ml-group">
+                <label for="mlDate" id="mlTimeLabel">Waktu Ditemukan <span class="ml-req">*</span></label>
+                <div class="ml-split">
+                  <input type="date" id="mlDate" class="ml-input">
+                  <input type="time" id="mlTime" class="ml-input">
+                </div>
+                <small class="ml-error">Tanggal dan waktu wajib diisi.</small>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan -->
+            <div class="ml-col">
+              <div class="ml-group">
+                <label for="mlDesc">Deskripsi &amp; Ciri Lengkap <span class="ml-req">*</span></label>
+                <textarea id="mlDesc" class="ml-input" placeholder="Jelaskan ciri barang secara jelas"></textarea>
+                <small class="ml-error">Deskripsi ciri barang wajib diisi.</small>
+              </div>
+
+              <div class="ml-group">
+                <label>Unggah Foto Barang / Referensi <span class="ml-opt">(opsional)</span></label>
+                <input type="file" id="mlFoto" accept="image/jpeg,image/png" hidden>
+                <div class="ml-dropzone" id="mlDropzone">
+                  <div id="mlDropPlaceholder">
+                    <svg class="ml-drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <path d="M21 15l-5-5L5 21"></path>
+                    </svg>
+                    <div class="ml-drop-title">Klik atau seret foto ke sini</div>
+                    <div class="ml-drop-hint">Opsional &bull; Format JPG/PNG, maks. 2MB</div>
+                  </div>
+                  <div class="ml-preview" id="mlPreview">
+                    <img id="mlPreviewImg" src="" alt="Preview foto">
+                    <span class="ml-preview-name" id="mlPreviewName"></span>
+                    <button type="button" class="ml-remove-photo" id="mlRemovePhoto">Hapus</button>
+                  </div>
+                </div>
+                <small class="ml-error">Format atau ukuran foto tidak sesuai, silakan pilih foto lain</small>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="ml-footer">
+        <span class="ml-footer-note">Laporan aktif selama 5 hari dan otomatis kadaluarsa jika belum terselesaikan.</span>
+        <div class="ml-actions">
+          <button type="button" class="ml-btn ml-btn--cancel" id="mlCancel">Batal</button>
+          <button type="submit" form="mlForm" class="ml-btn ml-btn--submit" id="mlSubmit">Kirim Laporan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ml-toast" id="mlToast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="laporan.js"></script>
+  <script src="auth.js"></script>
+  <script src="scriptlp.js"></script>
+  <script src="formlaporan.js"></script>
+  <script src="notif.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

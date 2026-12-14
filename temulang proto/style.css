@@ -1,0 +1,145 @@
+/* ===== VARIABEL WARNA ===== */
+:root {
+  --orange: #F97316;
+  --orange-dark: #EA580C;
+  --orange-soft: #FFEDD5;
+  --cream: #FFF7ED;
+  --border: #FED7AA;
+  --text: #1F2937;
+  --muted: #6B7280;
+  --white: #FFFFFF;
+}
+
+/* ===== RESET & DASAR ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.5;
+}
+button { font-family: inherit; cursor: pointer; }
+.container { max-width: 1440px; margin: 0 auto; padding: 0 80px; }
+
+/* ===== NAVBAR ===== */
+.navbar { border-bottom: 1px solid var(--border); background: var(--white); }
+.navbar__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--orange); font-weight: 800; font-size: 20px; }
+.logo__img { width: 44px; height: 44px; object-fit: contain; }
+[hidden] { display: none !important; }
+.navbar__actions { display: flex; align-items: center; gap: 8px; }
+.navbar__user { display: flex; gap: 8px; }
+.btn-login { background: var(--orange); color: var(--white); text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 26px; border-radius: 999px; }
+.btn-login:hover { background: var(--orange-dark); }
+.icon-btn { width: 40px; height: 40px; border: 0; background: transparent; color: var(--orange); border-radius: 50%; display: grid; place-items: center; }
+.icon-btn:hover { background: var(--orange-soft); }
+
+/* ===== HERO ===== */
+.hero {
+  margin-top: 24px;
+  padding: 48px 64px 32px;
+  border-radius: 28px;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+}
+.hero__content { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: 48px; line-height: 1.12; margin-bottom: 14px; }
+.hero p { font-size: 16px; max-width: 460px; opacity: .95; }
+
+.hero__art { position: relative; height: 200px; }
+.float-card {
+  position: absolute; display: flex; align-items: center; gap: 10px;
+  background: var(--white); color: var(--text);
+  padding: 12px 16px; border-radius: 16px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, .2);
+  font-size: 14px;
+}
+.float-card span { font-size: 28px; }
+.float-card small { display: block; color: var(--muted); font-size: 12px; }
+.float-card--1 { top: 0; left: 10%; transform: rotate(-4deg); }
+.float-card--2 { top: 40px; right: 0; transform: rotate(4deg); }
+.float-card--3 { bottom: 0; left: 30%; transform: rotate(-2deg); }
+
+/* Menu pencari */
+.search {
+  display: flex; gap: 8px; margin-top: 28px;
+  background: var(--white); border-radius: 16px; padding: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+}
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 12px 14px; font-size: 15px; color: #1F2937; }
+.search button { border: 0; border-radius: 12px; padding: 0 30px; background: var(--orange); color: var(--white); font-weight: 700; font-size: 15px; }
+.search button:hover { background: var(--orange-dark); }
+
+/* ===== KATEGORI BAR (Penemu / Pencari) ===== */
+.tabs { display: flex; justify-content: center; margin: 32px 0 24px; }
+.tabs__box { display: inline-flex; gap: 6px; padding: 6px; background: var(--cream); border: 1px solid var(--border); border-radius: 18px; }
+.tab { border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: 15px; padding: 11px 56px; border-radius: 13px; }
+.tab.is-active { background: var(--orange); color: var(--white); box-shadow: 0 6px 14px rgba(249, 115, 22, .35); }
+
+/* ===== JUDUL + CHIP FILTER ===== */
+.section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
+.section-head h2 { font-size: 22px; }
+.chips { display: flex; gap: 8px; }
+.chip { border: 1px solid var(--border); background: var(--white); color: var(--text); border-radius: 999px; padding: 6px 16px; font-size: 13px; }
+.chip.is-active { background: var(--orange); border-color: var(--orange); color: var(--white); font-weight: 700; }
+
+/* ===== GRID KARTU ===== */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-bottom: 80px; }
+.card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(249, 115, 22, .18); }
+.card__thumb { position: relative; aspect-ratio: 4 / 3; background: var(--orange-soft); display: grid; place-items: center; font-size: 52px; }
+.card__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.badge { position: absolute; top: 12px; left: 12px; background: var(--orange); color: var(--white); font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
+.badge--lost { background: var(--white); color: var(--orange-dark); border: 1px solid var(--orange); }
+.card__body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.card__body h3 { font-size: 16px; margin-bottom: 4px; }
+.meta { font-size: 13px; color: var(--muted); }
+.card__btn { margin-top: 12px; padding: 9px; border: 1.5px solid var(--orange); background: transparent; color: var(--orange); border-radius: 12px; font-weight: 700; font-size: 14px; }
+.card__btn:hover { background: var(--orange); color: var(--white); }
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* ===== FOOTER ===== */
+.footer { background: var(--cream); border-top: 1px solid var(--border); padding: 28px 0 100px; color: var(--muted); font-size: 14px; }
+
+/* ===== TOMBOL MEMBUAT LAPORAN ===== */
+.fab {
+  position: fixed; right: 32px; bottom: 28px; z-index: 10;
+  border: 0; border-radius: 999px; padding: 16px 28px;
+  background: var(--orange); color: var(--white);
+  font-weight: 800; font-size: 15px;
+  box-shadow: 0 12px 28px rgba(234, 88, 12, .5);
+}
+.fab:hover { background: var(--orange-dark); }
+
+/* ===== PESAN SINGKAT (TOAST) ===== */
+.toast {
+  position: fixed; left: 50%; top: 84px; z-index: 20;
+  transform: translate(-50%, -10px);
+  background: var(--text); color: var(--white);
+  padding: 12px 22px; border-radius: 12px;
+  font-size: 14px; font-weight: 600;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== RESPONSIF ===== */
+@media (max-width: 1000px) {
+  .container { padding: 0 32px; }
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .hero__content { grid-template-columns: 1fr; }
+  .hero__art { display: none; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 700px) {
+  .container { padding: 0 16px; }
+  .hero { padding: 28px 20px 20px; }
+  .hero h1 { font-size: 30px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .chips { overflow-x: auto; max-width: 100%; }
+  .chip { flex: none; }
+  .tab { padding: 11px 32px; }
+  .fab { right: 16px; }
+}

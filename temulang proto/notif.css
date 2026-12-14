@@ -1,0 +1,299 @@
+/* notif.css - Dropdown Notifikasi Temulang (putih + oranye) */
+
+.nt-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.nt-wrap .icon-btn { position: relative; }
+
+/* Titik penanda di ikon lonceng */
+.nt-bell-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #C2410C;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  border: 2px solid #ffffff;
+  box-sizing: content-box;
+  pointer-events: none;
+}
+.nt-bell-badge[hidden] { display: none; }
+
+/* Panel */
+.nt-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 900; /* di bawah modal laporan (1000) */
+  width: 400px;
+  max-width: calc(100vw - 24px);
+  background: #ffffff;
+  border: 1px solid #efe9e2;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(31, 27, 22, 0.16);
+  overflow: hidden;
+  text-align: left;
+  font-family: inherit;
+  color: #1f1b16;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+.nt-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 6px;
+}
+.nt-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.nt-markall {
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  color: #C2410C;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nt-markall:hover { text-decoration: underline; }
+
+.nt-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+.nt-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  border-bottom: 2px solid #C2410C;
+  font-size: 14px;
+  font-weight: 600;
+}
+.nt-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: #1f1b16;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+.nt-gear {
+  height: 32px;
+  padding: 0 8px;
+  margin-right: -8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #6f655b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nt-gear:hover { background: #fee2e2; color: #b91c1c; }
+.nt-gear:disabled { opacity: 0.5; cursor: default; }
+
+/* Daftar */
+.nt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+}
+.nt-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border-top: 1px solid #efe9e2;
+  cursor: pointer;
+}
+.nt-item:hover { background: #fffaf5; }
+.nt-item.is-unread { background: #fff7f0; }
+
+.nt-avatar {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #7c2d12;
+}
+.nt-online {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #22a06b;
+  border: 2px solid #ffffff;
+}
+
+.nt-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nt-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #6f655b;
+}
+.nt-text b {
+  font-weight: 600;
+  color: #1f1b16;
+}
+.nt-meta {
+  font-size: 12px;
+  line-height: 16px;
+  color: #6f655b;
+}
+.nt-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #C2410C;
+}
+.nt-item:not(.is-unread) .nt-dot { visibility: hidden; }
+
+.nt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.nt-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nt-btn--no {
+  border: 1.5px solid #e5ded6;
+  background: #ffffff;
+  color: #1f1b16;
+}
+.nt-btn--no:hover { background: #f5f1ec; }
+.nt-btn--yes {
+  border: 0;
+  background: #C2410C;
+  color: #ffffff;
+}
+.nt-btn--yes:hover { background: #9a3412; }
+.nt-result {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a4037;
+}
+.nt-result--yes { color: #15803d; }
+
+.nt-file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #4a4037;
+}
+
+.nt-empty {
+  padding: 32px 20px;
+  border-top: 1px solid #efe9e2;
+  text-align: center;
+  font-size: 14px;
+  color: #6f655b;
+}
+
+.nt-markall:focus-visible,
+.nt-gear:focus-visible,
+.nt-btn:focus-visible,
+.nt-item:focus-visible {
+  outline: 2px solid #C2410C;
+  outline-offset: 2px;
+}
+
+/* Layar kecil: panel melebar penuh di bawah navbar */
+@media (max-width: 520px) {
+  .nt-wrap { position: static; }
+  .nt-panel {
+    position: fixed;
+    top: 72px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-panel { transition: none; }
+}
+
+/* Tombol hapus notifikasi */
+.nt-del {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -2px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #9a8f84;
+  font: inherit;
+  font-size: 18px;
+  line-height: 24px;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0.65;
+}
+.nt-del:hover,
+.nt-del:focus-visible {
+  background: #fee2e2;
+  color: #b91c1c;
+  opacity: 1;
+  outline: none;
+}

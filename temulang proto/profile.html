@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil - Sistem Barang Hilang Kampus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="profile.css" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <button type="button" class="back" id="backBtn" aria-label="Kembali">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 12H5M11 6l-6 6 6 6"></path>
+                </svg>
+            </button>
+
+            <nav class="tabs" aria-label="Navigasi utama">
+                <a href="profile.html" class="tab active" aria-current="page">Profil</a>
+            </nav>
+
+            <div class="actions">
+                <div class="bell-wrap">
+                    <button type="button" class="icon-btn" id="bellBtn" aria-label="Notifikasi" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"></path>
+                            <path d="M10 20a2 2 0 0 0 4 0"></path>
+                        </svg>
+                    </button>
+                    <div class="dropdown" id="bellMenu" hidden>
+                        <p class="dropdown-title">Notifikasi</p>
+                        <p class="dropdown-empty">Belum ada notifikasi baru.</p>
+                    </div>
+                </div>
+                <span class="avatar-mini" id="miniAvatar" title="Rizky Pratama">RP</span>
+                <button type="button" class="icon-btn" id="logoutBtn" aria-label="Keluar" title="Keluar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <path d="M16 17l5-5-5-5M21 12H9"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <span class="chip-label">PROFIL PENGGUNA</span>
+        <p class="desc">Kelola data dirimu dan pantau laporan penemuan serta pencarian barang kampus.</p>
+
+        <section class="profile-card" aria-label="Data profil">
+            <!-- Kartu identitas -->
+            <div class="profile-hero">
+                <div class="avatar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
+                    </svg>
+                    <span class="online" title="Online"></span>
+                </div>
+
+                <div class="nim-row">
+                    <span>NIM <span id="nimText">2022101234</span></span>
+                    <button type="button" class="copy-btn" id="copyNim" aria-label="Salin NIM">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                            <path d="M5 15V6a2 2 0 0 1 2-2h9"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="name-row">
+                    <h1 id="nameText">Rizky Pratama</h1>
+                    <span class="verified">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12l5 5 9-10"></path>
+                        </svg>
+                        Terverifikasi
+                    </span>
+                </div>
+                <p class="role" id="roleText">Mahasiswa · Teknik Informatika</p>
+            </div>
+
+            <!-- Detail informasi -->
+            <dl class="info">
+                <div class="info-row">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                        <path d="M3 7l9 6 9-6"></path>
+                    </svg>
+                    <dt>Email Kampus</dt>
+                    <dd id="emailText">rizky.pratama@kampus.ac.id</dd>
+                </div>
+                <div class="info-row">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"></path>
+                        <path d="M10 20a2 2 0 0 0 4 0"></path>
+                    </svg>
+                    <dt>Notifikasi</dt>
+                    <dd><span class="pill" id="notifText">Email &amp; WhatsApp</span></dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- Laporan yang dibuat akun ini -->
+        <section class="my-reports" aria-label="Laporan saya">
+            <h2 class="my-reports__title">Laporan Saya</h2>
+            <p class="my-reports__sub">Tekan Konfirmasi bila urusan laporan sudah selesai. Laporan akan otomatis dihapus.</p>
+            <div class="my-reports__list" id="myReports">
+                <p class="my-reports__empty">Memuat laporan…</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="laporan.js"></script>
+  <script src="auth.js"></script>
+    <script src="profile.js"></script>
+</body>
+
+</html>
